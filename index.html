@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stone Tech Store</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">S</div>
+      <div>
+        <h1>Stone Tech Store</h1>
+        <p>Premium laptops, desktops, RAM, hard drives and mice</p>
+      </div>
+    </div>
+    <nav class="nav-actions">
+      <button id="btn-view-products" class="btn btn-secondary">Browse Products</button>
+      <button id="btn-login" class="btn btn-primary">Login / Register</button>
+      <button id="btn-logout" class="btn btn-danger hidden">Logout</button>
+    </nav>
+  </header>
+
+  <main class="main-grid">
+    <section id="panel-auth" class="panel panel-auth">
+      <div class="panel-header">
+        <h2>Login or Register</h2>
+        <p>Choose a role and access the store or management console.</p>
+      </div>
+
+      <div class="auth-sections">
+        <div class="auth-card">
+          <h3>Login</h3>
+          <form id="login-form">
+            <label>Email</label>
+            <input type="email" id="login-email" required placeholder="your@email.com" />
+            <label>Password</label>
+            <input type="password" id="login-password" required minlength="6" placeholder="••••••" />
+            <label>Login as</label>
+            <select id="login-role">
+              <option value="user">User</option>
+              <option value="admin">Admin</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Login</button>
+          </form>
+        </div>
+
+        <div class="auth-card">
+          <h3>Register</h3>
+          <form id="register-form">
+            <label>Username</label>
+            <input type="text" id="register-username" required placeholder="e.g. lebo" />
+            <label>Email</label>
+            <input type="email" id="register-email" required placeholder="your@email.com" />
+            <label>Password</label>
+            <input type="password" id="register-password" required minlength="6" placeholder="••••••" />
+            <label>Register as</label>
+            <select id="register-role">
+              <option value="user">User</option>
+              <option value="admin">Admin</option>
+            </select>
+            <button type="submit" class="btn btn-secondary">Register</button>
+          </form>
+          <p class="small-text">Admins are limited to 2 accounts. Users are unlimited.</p>
+        </div>
+      </div>
+
+      <div id="auth-message" class="message"></div>
+    </section>
+
+    <section id="panel-store" class="panel hidden">
+      <div class="store-header">
+        <div>
+          <h2>Shop by Category</h2>
+          
+        </div>
+        <div class="user-summary">
+          <span id="user-greeting"></span>
+          <button id="btn-open-cart" class="btn btn-secondary">View Cart</button>
+        </div>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="laptops">Laptops</button>
+        <button class="filter-btn" data-category="desktops">Desktops</button>
+        <button class="filter-btn" data-category="rams">RAM</button>
+        <button class="filter-btn" data-category="harddrives">Hard Drives</button>
+        <button class="filter-btn" data-category="mouses">Mice</button>
+      </div>
+
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+
+    <section id="panel-admin" class="panel hidden">
+      <div class="panel-header">
+        <h2>Admin Dashboard</h2>
+        <p>Manage products, categories, stock and pricing.</p>
+      </div>
+
+      <div class="admin-summary">
+        <div class="summary-card">
+          <strong id="summary-users">0</strong>
+          <span>Registered users</span>
+        </div>
+        <div class="summary-card">
+          <strong id="summary-admins">0</strong>
+          <span>Admin accounts</span>
+        </div>
+        <div class="summary-card">
+          <strong id="summary-products">0</strong>
+          <span>Products in store</span>
+        </div>
+      </div>
+
+      <div class="admin-notifications">
+        <div class="admin-card admin-orders-card">
+          <h3>Recent Orders</h3>
+          <div id="admin-order-list" class="order-list"></div>
+        </div>
+        <div class="admin-card admin-alert-card">
+          <h3>Admin Alerts</h3>
+          <div id="admin-notifications" class="notification-panel">No recent purchases.</div>
+        </div>
+      </div>
+
+      <div class="admin-actions">
+        <div class="admin-card">
+          <h3>Add or Edit Product</h3>
+          <form id="product-form">
+            <input type="hidden" id="product-id" />
+            <label>Product Name</label>
+            <input type="text" id="product-name" required placeholder="e.g. Elite Laptop" />
+            <label>Category</label>
+            <select id="product-category" required>
+              <option value="laptops">Laptops</option>
+              <option value="desktops">Desktops</option>
+              <option value="rams">RAM</option>
+              <option value="harddrives">Hard Drives</option>
+              <option value="mouses">Mice</option>
+            </select>
+            <label>Price</label>
+            <input type="number" id="product-price" required min="1" placeholder="1000" />
+            <label>Stock</label>
+            <input type="number" id="product-stock" required min="0" value="10" />
+            <label>Description</label>
+            <textarea id="product-description" rows="3" placeholder="Short description"></textarea>
+            <label>Image URL</label>
+            <input type="url" id="product-image" placeholder="https://example.com/image.jpg" />
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save Product</button>
+              <button type="button" id="btn-reset-product" class="btn btn-secondary">Reset</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card admin-products">
+          <h3>Product Catalog</h3>
+          <div id="admin-product-list" class="admin-product-list"></div>
+        </div>
+
+        <div class="admin-card admin-users">
+          <h3>Manage Users</h3>
+          <div id="admin-user-list" class="admin-user-list"></div>
+        </div>
+      </div>
+
+      <div id="admin-message" class="message"></div>
+    </section>
+
+    <aside id="panel-cart" class="panel panel-cart hidden">
+      <div class="panel-header">
+        <h2>Your Cart</h2>
+        <button id="btn-close-cart" class="btn btn-secondary">Close</button>
+      </div>
+      <div id="cart-message" class="message"></div>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="payment-card">
+        <h3>Payment Information</h3>
+        <div class="payment-grid">
+          <label>Payment method</label>
+          <select id="payment-method">
+            <option value="Card">Card</option>
+            <option value="E-Wallet">E-Wallet</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+          </select>
+          <label>Cardholder name</label>
+          <input type="text" id="payment-name" placeholder="Your name" />
+          <label>Card number</label>
+          <input type="text" id="payment-number" placeholder="1234 5678 9012 3456" maxlength="19" />
+          <label>Expiry date</label>
+          <input type="text" id="payment-expiry" placeholder="MM/YY" maxlength="5" />
+        </div>
+      </div>
+      <div class="cart-summary">
+        <span>Total:</span>
+        <strong id="cart-total">M0.00</strong>
+      </div>
+      <button id="btn-checkout" class="btn btn-primary">Pay Now</button>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>Designed with a professional layout for modern Maluti Tech Store experience.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
